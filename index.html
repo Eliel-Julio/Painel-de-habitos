@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Hábitos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <span class="eyebrow">PEQUENOS PASSOS, GRANDES MUDANÇAS</span>
+            <h1>Meus hábitos<span>.</span></h1>
+            <p>Cuide da sua rotina, um dia de cada vez.</p>
+        </div>
+    </header>
+    <main>
+        <div id="board">
+            <div id="habit-list">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">SUA ROTINA</span>
+                        <h2>Lista de hábitos</h2>
+                    </div>
+                    <span class="list-icon" aria-hidden="true">✓</span>
+                </div>
+                <ul id="habits">
+                    <!-- Hábitos serão adicionados aqui -->
+                </ul>
+            </div>
+            <div id="habit-form">
+                <span class="eyebrow">COMECE POR AQUI</span>
+                <h2>Novo hábito</h2>
+                <p class="form-intro">Defina uma intenção e transforme-a em rotina.</p>
+                <form id="add-habit-form">
+                    <label for="habit-name">Título</label>
+                    <input type="text" id="habit-name" placeholder="Ex.: Ler por 15 minutos" required>
+                    <label for="habit-description">Descrição</label>
+                    <input type="text" id="habit-description" placeholder="O que você quer alcançar?" required>
+                    <label for="habit-streak">Sequência</label>
+                    <input type="number" id="habit-streak" placeholder="Ex.: 1" min="0" required>
+                    <button type="submit"><span aria-hidden="true">+</span> Adicionar hábito</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Consistência é melhor que perfeição.</p>
+    </footer>
+    <script>
+        const habits = [];
+
+        document.getElementById('add-habit-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            addHabit();
+            this.reset();
+        });
+        function addHabit() {
+            const name = document.getElementById('habit-name').value;
+            const description = document.getElementById('habit-description').value;
+            const streak = document.getElementById('habit-streak').value;
+
+            const habit = {
+                name: name,
+                description: description,
+                streak: streak
+            };
+
+            habits.push(habit);
+            renderHabits();
+        }
+
+        function renderHabits() {
+            const habitsList = document.getElementById('habits');
+            habitsList.innerHTML = '';
+
+            habits.forEach(habit => {
+                const li = document.createElement('li');
+                li.className = 'habit-item';
+
+                const details = document.createElement('div');
+                details.className = 'habit-details';
+
+                const name = document.createElement('h3');
+                name.textContent = habit.name;
+
+                const description = document.createElement('p');
+                description.textContent = habit.description;
+
+                const streak = document.createElement('span');
+                streak.className = 'streak-badge';
+                streak.textContent = `${habit.streak} ${habit.streak === '1' ? 'dia' : 'dias'}`;
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'habit-action-button habit-action-delete';
+                deleteButton.textContent = 'Excluir';
+                
+                const decreaseButton = document.createElement('button');
+                decreaseButton.type = 'button';
+                decreaseButton.className = 'habit-action-button habit-action-reset';
+                decreaseButton.textContent = 'Zerar';
+
+                const addDayButton = document.createElement('button');
+                addDayButton.type = 'button';
+                addDayButton.className = 'habit-action-button habit-action-add';
+                addDayButton.textContent = 'Adicionar dia';
+
+                const actions = document.createElement('div');
+                actions.className = 'habit-actions';
+                actions.append(deleteButton, decreaseButton, addDayButton);
+
+                details.append(name, description);
+                li.append(details, streak, actions);
+                habitsList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
