@@ -47,74 +47,10 @@
     <footer>
         <p>Consistência é melhor que perfeição.</p>
     </footer>
-    <script>
-        const habits = [];
+    <div class="modal-overlay" id="modal-overlay" ></div>
+    <script src="index.js"></script>
+    <script src="localstorage.js"></script>
 
-        document.getElementById('add-habit-form').addEventListener('submit', function(event) {
-            event.preventDefault();
-            addHabit();
-            this.reset();
-        });
-        function addHabit() {
-            const name = document.getElementById('habit-name').value;
-            const description = document.getElementById('habit-description').value;
-            const streak = document.getElementById('habit-streak').value;
-
-            const habit = {
-                name: name,
-                description: description,
-                streak: streak
-            };
-
-            habits.push(habit);
-            renderHabits();
-        }
-
-        function renderHabits() {
-            const habitsList = document.getElementById('habits');
-            habitsList.innerHTML = '';
-
-            habits.forEach(habit => {
-                const li = document.createElement('li');
-                li.className = 'habit-item';
-
-                const details = document.createElement('div');
-                details.className = 'habit-details';
-
-                const name = document.createElement('h3');
-                name.textContent = habit.name;
-
-                const description = document.createElement('p');
-                description.textContent = habit.description;
-
-                const streak = document.createElement('span');
-                streak.className = 'streak-badge';
-                streak.textContent = `${habit.streak} ${habit.streak === '1' ? 'dia' : 'dias'}`;
-
-                const deleteButton = document.createElement('button');
-                deleteButton.type = 'button';
-                deleteButton.className = 'habit-action-button habit-action-delete';
-                deleteButton.textContent = 'Excluir';
-                
-                const decreaseButton = document.createElement('button');
-                decreaseButton.type = 'button';
-                decreaseButton.className = 'habit-action-button habit-action-reset';
-                decreaseButton.textContent = 'Zerar';
-
-                const addDayButton = document.createElement('button');
-                addDayButton.type = 'button';
-                addDayButton.className = 'habit-action-button habit-action-add';
-                addDayButton.textContent = 'Adicionar dia';
-
-                const actions = document.createElement('div');
-                actions.className = 'habit-actions';
-                actions.append(deleteButton, decreaseButton, addDayButton);
-
-                details.append(name, description);
-                li.append(details, streak, actions);
-                habitsList.appendChild(li);
-            });
-        }
-    </script>
+    </div>
 </body>
 </html>
